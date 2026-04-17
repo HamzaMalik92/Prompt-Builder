@@ -19,19 +19,19 @@
               mono: ["JetBrains Mono", "monospace"],
             },
             colors: {
-              bg: "#0d0f14",
-              surface: "#141720",
-              panel: "#1c2030",
-              border: "#252a3a",
-              accent: "#4f8ef7",
-              accent2: "#7c5ef5",
-              muted: "#4a5270",
-              text: "#d4daf0",
-              dim: "#7a82a0",
+              bg: "#1a1d27",
+              surface: "#22263a",
+              panel: "#2a2f44",
+              border: "#353b52",
+              accent: "#6aa3f8",
+              accent2: "#9b7ef8",
+              muted: "#6b7299",
+              text: "#e2e6f5",
+              dim: "#9aa0bc",
             },
             boxShadow: {
-              glow: "0 0 20px rgba(79,142,247,0.15)",
-              card: "0 4px 24px rgba(0,0,0,0.4)",
+              glow: "0 0 20px rgba(106,163,248,0.15)",
+              card: "0 4px 24px rgba(0,0,0,0.3)",
             },
             animation: {
               "fade-in": "fadeIn 0.3s ease forwards",
@@ -55,40 +55,37 @@
         box-sizing: border-box;
       }
       body {
-        background-color: #0d0f14;
+        background-color: #1a1d27;
         font-family: "Sora", sans-serif;
       }
 
-      /* Subtle grid bg */
       body::before {
         content: "";
         position: fixed;
         inset: 0;
         z-index: 0;
         background-image:
-          linear-gradient(rgba(79, 142, 247, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(79, 142, 247, 0.03) 1px, transparent 1px);
+          linear-gradient(rgba(106, 163, 248, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(106, 163, 248, 0.04) 1px, transparent 1px);
         background-size: 40px 40px;
         pointer-events: none;
       }
 
-      /* Custom scrollbar */
       ::-webkit-scrollbar {
         width: 6px;
       }
       ::-webkit-scrollbar-track {
-        background: #141720;
+        background: #22263a;
       }
       ::-webkit-scrollbar-thumb {
-        background: #252a3a;
+        background: #353b52;
         border-radius: 3px;
       }
 
-      /* Input focus ring */
       .inp {
-        background: #141720;
-        border: 1px solid #252a3a;
-        color: #d4daf0;
+        background: #22263a;
+        border: 1px solid #353b52;
+        color: #e2e6f5;
         border-radius: 8px;
         padding: 10px 14px;
         width: 100%;
@@ -100,112 +97,103 @@
         outline: none;
       }
       .inp:focus {
-        border-color: #4f8ef7;
-        box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.12);
+        border-color: #6aa3f8;
+        box-shadow: 0 0 0 3px rgba(106, 163, 248, 0.14);
       }
       .inp::placeholder {
-        color: #4a5270;
+        color: #6b7299;
       }
 
-      /* Quick buttons */
       .qbtn {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.72rem;
         padding: 5px 10px;
         border-radius: 6px;
-        border: 1px solid #252a3a;
-        background: #1c2030;
-        color: #7a82a0;
+        border: 1px solid #353b52;
+        background: #2a2f44;
+        color: #9aa0bc;
         cursor: pointer;
         transition: all 0.15s;
         white-space: nowrap;
       }
       .qbtn:hover {
-        border-color: #4f8ef7;
-        color: #4f8ef7;
-        background: rgba(79, 142, 247, 0.06);
+        border-color: #6aa3f8;
+        color: #6aa3f8;
+        background: rgba(106, 163, 248, 0.08);
       }
       .qbtn.active {
-        border-color: #4f8ef7;
-        background: rgba(79, 142, 247, 0.12);
-        color: #4f8ef7;
+        border-color: #6aa3f8;
+        background: rgba(106, 163, 248, 0.15);
+        color: #6aa3f8;
       }
 
-      /* Output block */
       #output-block {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.82rem;
         line-height: 1.75;
-        background: #0a0c11;
-        border: 1px solid #252a3a;
+        background: #181b26;
+        border: 1px solid #353b52;
         border-radius: 10px;
         padding: 20px;
-        color: #d4daf0;
+        color: #e2e6f5;
         white-space: pre-wrap;
         word-break: break-word;
         min-height: 80px;
         position: relative;
       }
 
-      /* Token badge */
       .token-badge {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.7rem;
-        color: #4a5270;
-        background: #1c2030;
-        border: 1px solid #252a3a;
+        color: #6b7299;
+        background: #2a2f44;
+        border: 1px solid #353b52;
         padding: 2px 8px;
         border-radius: 20px;
       }
 
-      /* Copy feedback */
       #copy-btn.copied {
         background: rgba(79, 247, 140, 0.1);
         border-color: #4ff78c;
         color: #4ff78c;
       }
 
-      /* Highlight syntax in output */
       .out-key {
-        color: #7c5ef5;
+        color: #9b7ef8;
         font-weight: 600;
       }
       .out-sep {
-        color: #4a5270;
+        color: #6b7299;
       }
       .out-val {
-        color: #d4daf0;
+        color: #e2e6f5;
       }
 
-      /* Clear button hover */
       #clear-btn:hover {
         color: #f77a4f;
         border-color: #f77a4f;
       }
 
-      /* Character counter */
       .char-count {
         font-family: "JetBrains Mono", monospace;
         font-size: 0.68rem;
-        color: #4a5270;
+        color: #6b7299;
       }
 
-      /* Label style */
       label.field-label {
         font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #4a5270;
+        color: #6b7299;
         margin-bottom: 6px;
         display: block;
       }
 
-      /* Tag indicator dot */
       .live-dot {
         width: 6px;
         height: 6px;
-        background: #4f8ef7;
+        background: #6aa3f8;
         border-radius: 50%;
         display: inline-block;
         animation: pulseDot 1.4s ease-in-out infinite;
@@ -214,7 +202,7 @@
   </head>
 
   <body class="min-h-screen text-text relative z-10">
-    <div class="max-w-2xl mx-auto py-4">
+    <div class="max-w-2xl mx-auto py-4 px-4">
       <!-- Header -->
       <div class="mb-4 animate-fade-in">
         <div class="flex items-center gap-3 mb-1">
@@ -226,7 +214,7 @@
               height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#4f8ef7"
+              stroke="#6aa3f8"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -270,175 +258,103 @@
         <!-- Format -->
         <div>
           <div class="flex justify-between items-center mb-1">
-            <label class="field-label" for="task">Format</label>
+            <label class="field-label" for="format">Format</label>
           </div>
-          <div class="space-y-2 mb-2.5">
-            <!-- Group: General -->
-            <div>
-              <span
-                class="hidden"
-                class="char-count"
-                style="
-                  color: #4a5270;
-                  font-size: 0.65rem;
-                  text-transform: uppercase;
-                  letter-spacing: 0.07em;
-                "
-                >General</span
+          <div class="space-y-1.5 mb-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                class="qbtn"
+                data-val="definition"
+                onclick="toggleFormat(this)"
               >
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <button
-                  class="qbtn"
-                  data-val="definition"
-                  onclick="toggleFormat(this)"
-                >
-                  def
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="explanation"
-                  onclick="toggleFormat(this)"
-                >
-                  explain
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="example"
-                  onclick="toggleFormat(this)"
-                >
-                  example
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="types"
-                  onclick="toggleFormat(this)"
-                >
-                  types
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="analogy"
-                  onclick="toggleFormat(this)"
-                >
-                  analogy
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="pros and cons"
-                  onclick="toggleFormat(this)"
-                >
-                  pros & cons
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="code snippet"
-                  onclick="toggleFormat(this)"
-                >
-                  code snippet
-                </button>
-              </div>
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <button
-                  class="qbtn"
-                  data-val="step-by-step"
-                  onclick="toggleFormat(this)"
-                >
-                  step-by-step
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="bullet points"
-                  onclick="toggleFormat(this)"
-                >
-                  bullet points
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="numbered list"
-                  onclick="toggleFormat(this)"
-                >
-                  numbered list
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="checklist"
-                  onclick="toggleFormat(this)"
-                >
-                  checklist
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="table"
-                  onclick="toggleFormat(this)"
-                >
-                  table
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="A vs B"
-                  onclick="toggleFormat(this)"
-                >
-                  A vs B
-                </button>
-              </div>
+                def
+              </button>
+              <button
+                class="qbtn"
+                data-val="explanation"
+                onclick="toggleFormat(this)"
+              >
+                explain
+              </button>
+              <button
+                class="qbtn"
+                data-val="example"
+                onclick="toggleFormat(this)"
+              >
+                example
+              </button>
+              <button
+                class="qbtn"
+                data-val="types"
+                onclick="toggleFormat(this)"
+              >
+                types
+              </button>
+              <button
+                class="qbtn"
+                data-val="analogy"
+                onclick="toggleFormat(this)"
+              >
+                analogy
+              </button>
+              <button
+                class="qbtn"
+                data-val="pros and cons"
+                onclick="toggleFormat(this)"
+              >
+                pros & cons
+              </button>
+              <button
+                class="qbtn"
+                data-val="code snippet"
+                onclick="toggleFormat(this)"
+              >
+                code snippet
+              </button>
             </div>
-
-            <!-- Group: Structure -->
-            <div class="hidden">
-              <span
-                class="char-count"
-                style="
-                  color: #4a5270;
-                  font-size: 0.65rem;
-                  text-transform: uppercase;
-                  letter-spacing: 0.07em;
-                "
-                >Structure</span
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                class="qbtn"
+                data-val="step-by-step"
+                onclick="toggleFormat(this)"
               >
-              <div class="flex flex-wrap gap-1.5 mt-1">
-                <button
-                  class="qbtn"
-                  data-val="step-by-step"
-                  onclick="toggleFormat(this)"
-                >
-                  step-by-step
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="bullet points"
-                  onclick="toggleFormat(this)"
-                >
-                  bullet points
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="numbered list"
-                  onclick="toggleFormat(this)"
-                >
-                  numbered list
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="checklist"
-                  onclick="toggleFormat(this)"
-                >
-                  checklist
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="table"
-                  onclick="toggleFormat(this)"
-                >
-                  table
-                </button>
-                <button
-                  class="qbtn"
-                  data-val="A vs B"
-                  onclick="toggleFormat(this)"
-                >
-                  A vs B
-                </button>
-              </div>
+                step-by-step
+              </button>
+              <button
+                class="qbtn"
+                data-val="bullet points"
+                onclick="toggleFormat(this)"
+              >
+                bullet points
+              </button>
+              <button
+                class="qbtn"
+                data-val="numbered list"
+                onclick="toggleFormat(this)"
+              >
+                numbered list
+              </button>
+              <button
+                class="qbtn"
+                data-val="checklist"
+                onclick="toggleFormat(this)"
+              >
+                checklist
+              </button>
+              <button
+                class="qbtn"
+                data-val="table"
+                onclick="toggleFormat(this)"
+              >
+                table
+              </button>
+              <button
+                class="qbtn"
+                data-val="A vs B"
+                onclick="toggleFormat(this)"
+              >
+                A vs B
+              </button>
             </div>
           </div>
           <input
@@ -457,7 +373,7 @@
         <div>
           <div class="flex justify-between items-center mb-1">
             <label class="field-label" for="limit">Limit</label>
-            <span class="char-count text-xs" style="color: #4a5270"
+            <span class="char-count" style="color: #6b7299"
               >words, sentences, bullets…</span
             >
           </div>
@@ -477,14 +393,14 @@
             onclick="generatePrompt()"
             class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm text-white transition-all duration-150"
             style="
-              background: linear-gradient(135deg, #4f8ef7, #7c5ef5);
-              box-shadow: 0 2px 12px rgba(79, 142, 247, 0.25);
+              background: linear-gradient(135deg, #6aa3f8, #9b7ef8);
+              box-shadow: 0 2px 12px rgba(106, 163, 248, 0.25);
             "
             onmouseover="
-              this.style.boxShadow = '0 4px 20px rgba(79,142,247,0.4)'
+              this.style.boxShadow = '0 4px 20px rgba(106,163,248,0.4)'
             "
             onmouseout="
-              this.style.boxShadow = '0 2px 12px rgba(79,142,247,0.25)'
+              this.style.boxShadow = '0 2px 12px rgba(106,163,248,0.25)'
             "
           >
             <svg
@@ -506,7 +422,7 @@
             id="clear-btn"
             onclick="clearAll()"
             title="Clear all"
-            class="px-3 py-2.5 rounded-lg border border-border text-dim text-sm transition-all duration-150 hover:border-red-400"
+            class="px-3 py-2.5 rounded-lg border border-border text-dim text-sm transition-all duration-150"
           >
             <svg
               width="14"
@@ -531,9 +447,8 @@
       <!-- Output Panel -->
       <div
         id="output-panel"
-        class="mt-4 rounded-2xl border border-border bg-surface shadow-card p-4 animate-slide-up hidden"
+        class="mt-3 rounded-2xl border border-border bg-surface shadow-card p-4 animate-slide-up hidden"
       >
-        <!-- Output header -->
         <div class="flex items-center justify-between mb-1">
           <div class="flex items-center gap-2">
             <span class="live-dot"></span>
@@ -568,14 +483,12 @@
             </button>
           </div>
         </div>
-
-        <!-- Output content -->
         <div id="output-block"></div>
       </div>
 
       <!-- Footer -->
       <p
-        class="text-center text-xs text-muted mt-8 font-mono animate-fade-in"
+        class="text-center text-xs text-muted mt-6 font-mono animate-fade-in"
         style="animation-delay: 0.4s; opacity: 0; animation-fill-mode: forwards"
       >
         By. Hamza Malik
@@ -583,10 +496,8 @@
     </div>
 
     <script>
-      // ─── State ───────────────────────────────────────
       let lastPrompt = "";
 
-      // ─── Live update (on input) ───────────────────────
       function liveUpdate() {
         const task = document.getElementById("task").value.trim();
         const format = document.getElementById("format").value.trim();
@@ -595,37 +506,29 @@
         renderOutput(task, format, limit);
       }
 
-      // ─── Generate (on button click) ───────────────────
       function generatePrompt() {
         const task = document.getElementById("task").value.trim();
         const format = document.getElementById("format").value.trim();
         const limit = document.getElementById("limit").value.trim();
-
         if (!task) {
           flashInput("task");
           return;
         }
-
         renderOutput(task, format, limit);
-
-        // Animate the button
         const btn = document.getElementById("generate-btn");
         btn.style.transform = "scale(0.97)";
         setTimeout(() => (btn.style.transform = ""), 150);
         copyPrompt();
       }
 
-      // ─── Render output ────────────────────────────────
       function renderOutput(task, format, limit) {
         const lines = [];
         if (task) lines.push({ key: "Task", val: task });
         if (format) lines.push({ key: "Format", val: format });
         if (limit) lines.push({ key: "Limit", val: limit });
 
-        // Build plain text for clipboard
         lastPrompt = lines.map((l) => `${l.key}: ${l.val}`).join("\n");
 
-        // Build highlighted HTML
         const html = lines
           .map(
             (l) =>
@@ -635,12 +538,10 @@
 
         document.getElementById("output-block").innerHTML = html;
 
-        // Word count
         const words = lastPrompt.trim().split(/\s+/).filter(Boolean).length;
         document.getElementById("word-count").textContent =
           `${words} word${words !== 1 ? "s" : ""}`;
 
-        // Show panel
         const panel = document.getElementById("output-panel");
         if (panel.classList.contains("hidden")) {
           panel.classList.remove("hidden");
@@ -652,12 +553,9 @@
             panel.style.transform = "translateY(0)";
           });
         }
-
-        // Reset copy button
         resetCopyBtn();
       }
 
-      // ─── Copy ─────────────────────────────────────────
       function copyPrompt() {
         if (!lastPrompt) return;
         navigator.clipboard.writeText(lastPrompt).then(() => {
@@ -681,7 +579,6 @@
           '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>';
       }
 
-      // ─── Quick format buttons (multi-select) ──────────
       function toggleFormat(el) {
         el.classList.toggle("active");
         const selected = [...document.querySelectorAll(".qbtn.active")].map(
@@ -697,14 +594,12 @@
           .forEach((b) => b.classList.remove("active"));
       }
 
-      // ─── Task char counter ────────────────────────────
       function updateTaskCount() {
         const len = document.getElementById("task").value.length;
         document.getElementById("task-count").textContent =
           `${len} char${len !== 1 ? "s" : ""}`;
       }
 
-      // ─── Clear all ────────────────────────────────────
       function clearAll() {
         document.getElementById("task").value = "";
         document.getElementById("format").value = "";
@@ -714,7 +609,6 @@
           .querySelectorAll(".qbtn")
           .forEach((b) => b.classList.remove("active"));
         lastPrompt = "";
-
         const panel = document.getElementById("output-panel");
         panel.style.transition = "opacity 0.2s ease";
         panel.style.opacity = 0;
@@ -727,7 +621,6 @@
         }, 200);
       }
 
-      // ─── Flash invalid input ──────────────────────────
       function flashInput(id) {
         const el = document.getElementById(id);
         el.style.borderColor = "#f77a4f";
@@ -739,7 +632,6 @@
         }, 1200);
       }
 
-      // ─── Helpers ──────────────────────────────────────
       function escHtml(str) {
         return str
           .replace(/&/g, "&amp;")
@@ -749,4 +641,3 @@
     </script>
   </body>
 </html>
- 
